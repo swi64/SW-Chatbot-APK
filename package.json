@@ -1,0 +1,16 @@
+{
+  "name": "sw-chatbot-apk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Android APK build for SW-Chatbot",
+  "scripts": {
+    "cap:android": "npx cap add android || npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

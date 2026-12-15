@@ -1,0 +1,75 @@
+name: Build SW-Chatbot APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Initialize or sync Capacitor Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          else
+            npx cap sync android
+          fi
+
+      - name: Configure Android permissions and cleartext traffic
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("android/app/src/main/AndroidManifest.xml")
+          text = path.read_text(encoding="utf-8")
+
+          perms = [
+              "android.permission.INTERNET",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.ACCESS_FINE_LOCATION",
+              "android.permission.ACCESS_COARSE_LOCATION"
+          ]
+          for p in perms:
+              line = f'<uses-permission android:name="{p}" />'
+              if line not in text:
+                  text = text.replace("<manifest ", "<manifest\n    ", 1) if "<manifest\n" not in text else text
+                  text = text.replace("<application", f"    {line}\n\n    <application", 1)
+
+          if "android:usesCleartextTraffic=" not in text:
+              text = text.replace("<application ", '<application android:usesCleartextTraffic="true" ', 1)
+
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Build Debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SW-Chatbot-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
