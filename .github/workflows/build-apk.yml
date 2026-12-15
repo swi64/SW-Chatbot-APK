@@ -61,6 +61,71 @@ jobs:
             npx cap sync android
           fi
 
+      - name: Generate emoji app launcher icons
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          import shutil
+
+          svg_path = Path("/tmp/sw_emoji_icon.svg")
+          svg_path.write_text(
+              """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <rect width="512" height="512" rx="112" fill="#0f141d"/>
+                <text x="50%" y="54%" dominant-baseline="central" text-anchor="middle" font-size="340">👻</text>
+              </svg>""",
+              encoding="utf-8"
+          )
+
+          res_root = Path("android/app/src/main/res")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          renderer = None
+          if shutil.which("rsvg-convert"):
+              renderer = "rsvg"
+          elif shutil.which("inkscape"):
+              renderer = "inkscape"
+
+          for folder, px in sizes.items():
+              out_dir = res_root / folder
+              out_dir.mkdir(parents=True, exist_ok=True)
+              target = out_dir / "ic_launcher.png"
+              if renderer == "rsvg":
+                  subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), str(svg_path), "-o", str(target)], check=True)
+              elif renderer == "inkscape":
+                  subprocess.run(["inkscape", str(svg_path), "--export-type=png", f"--export-filename={target}", f"-w={px}", f"-h={px}"], check=True)
+              else:
+                  try:
+                      from PIL import Image, ImageDraw, ImageFont
+                      img = Image.new("RGBA", (px, px), (15, 20, 29, 255))
+                      draw = ImageDraw.Draw(img)
+                      font_size = int(px * 0.65)
+                      font = None
+                      for fp in [
+                          "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+                          "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                      ]:
+                          if Path(fp).exists():
+                              font = ImageFont.truetype(fp, font_size)
+                              break
+                      if font is None:
+                          font = ImageFont.load_default()
+                      draw.text((px * 0.5, px * 0.54), "👻", fill=(255, 255, 255, 255), font=font, anchor="mm")
+                      img.save(target)
+                  except Exception:
+                      pass
+
+              if target.exists():
+                  shutil.copy2(target, out_dir / "ic_launcher_round.png")
+                  shutil.copy2(target, out_dir / "ic_launcher_foreground.png")
+          PY
+
       - name: Configure Android manifest and native Speech/TTS bridge
         run: |
           python3 - <<'PY'
