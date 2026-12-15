@@ -83,13 +83,13 @@ jobs:
                   text = text.replace("<application", f"    {line}\n\n    <application", 1)
 
           queries_block = """    <queries>
-                  <intent>
-                      <action android:name="android.speech.RecognitionService" />
-                  </intent>
-                  <intent>
-                      <action android:name="android.intent.action.TTS_SERVICE" />
-                  </intent>
-              </queries>"""
+                      <intent>
+                          <action android:name="android.speech.RecognitionService" />
+                      </intent>
+                      <intent>
+                          <action android:name="android.intent.action.TTS_SERVICE" />
+                      </intent>
+                  </queries>"""
           if "android.speech.RecognitionService" not in text:
               text = text.replace("<application", f"{queries_block}\n\n    <application", 1)
 
@@ -236,7 +236,7 @@ jobs:
                               @Override
                               public void onError(int error) {{
                                   isListening = false;
-                                  if (continuousDesired && (error == SpeechRecognizer.ERROR_NO_SPEECH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT)) {{
+                                  if (continuousDesired && (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT)) {{
                                       startNativeRecognizerInternal();
                                       return;
                                   }}
@@ -244,7 +244,7 @@ jobs:
                                   String msg = "";
                                   if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {{
                                       msg = "Mikrofon-Berechtigung fehlt.";
-                                  }} else if (error != SpeechRecognizer.ERROR_CLIENT && error != SpeechRecognizer.ERROR_NO_SPEECH && error != SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {{
+                                  }} else if (error != SpeechRecognizer.ERROR_CLIENT && error != SpeechRecognizer.ERROR_NO_MATCH && error != SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {{
                                       msg = "Code " + error;
                                   }}
                                   String escaped = msg.replace("'", "\\\\'");
