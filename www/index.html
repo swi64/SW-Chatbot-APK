@@ -95,7 +95,6 @@
       flex-shrink: 0;
     }
 
-    /* Klickbarer Badge oben rechts für System-Prompt-Schnellauswahl */
     .active-badge {
       font-size: 0.8rem;
       color: #bae6fd;
@@ -115,7 +114,6 @@
       transform: scale(0.96);
     }
 
-    /* Popup-Menü für Slot-Schnellauswahl */
     .slot-popover {
       display: none;
       position: absolute;
@@ -826,11 +824,9 @@
         <div class="brand-wrap">
           <div class="brand"><span class="brand-dot"></span> 👻 SW-Chatbot</div>
         </div>
-        <!-- Klickbarer Badge oben rechts -->
         <div id="activeBadge" class="active-badge" title="System-Prompt Slot wechseln">Gemini · Standard</div>
       </div>
 
-      <!-- Popup Menü zur System-Prompt Auswahl -->
       <div id="slotPopover" class="slot-popover">
         <div class="slot-popover-title">🎯 System-Prompt wählen</div>
         <div id="slotPopoverList" style="display: flex; flex-direction: column; gap: 4px;"></div>
@@ -849,7 +845,6 @@
 
     <main id="chatList" class="chat-list"></main>
 
-    <!-- Vorschau für angehängtes Bild -->
     <div id="attachPreview" class="attach-preview">
       <div class="attach-left">
         <img id="attachThumb" class="attach-thumb" alt="Vorschau" />
@@ -969,7 +964,6 @@
         <button id="closeSettingsBtn" class="icon-btn" type="button">✕</button>
       </div>
 
-      <!-- Verbindungstest & Speicher -->
       <div class="card">
         <h3>🛠️ Test & Verwaltung</h3>
         <div class="top-action-row">
@@ -979,7 +973,6 @@
         <div id="testOutput" class="test-output"></div>
       </div>
 
-      <!-- Aktive KI & System-Prompt -->
       <div class="card">
         <h3>🎯 Aktive KI & System-Prompt</h3>
         <label>
@@ -1004,7 +997,6 @@
         </label>
       </div>
 
-      <!-- Sprachausgabe / Stimme -->
       <div class="card">
         <h3>🔊 Sprachausgabe & Stimme</h3>
         <label>
@@ -1033,7 +1025,6 @@
         </div>
       </div>
 
-      <!-- Gemini API -->
       <div class="card">
         <h3>✨ Gemini API</h3>
         <label>
@@ -1053,7 +1044,6 @@
         </label>
       </div>
 
-      <!-- Ollama -->
       <div class="card">
         <h3>🦙 Ollama (lokal / Heimnetz)</h3>
         <label>
@@ -1066,7 +1056,6 @@
         </label>
       </div>
 
-      <!-- Eigene API -->
       <div class="card">
         <h3>🔌 Eigene OpenAI-kompatible API</h3>
         <label>
@@ -1117,9 +1106,7 @@
         { name: "Kochen & Backen", prompt: "Du bist ein erfahrener Meisterkoch und Bäcker. Antworte praxisnah, strukturiert und leicht verständlich. Gib exakte Mengenangaben (in Gramm/Milliliter), präzise Backzeiten und Temperaturen an. Erkläre kurz das „Warum“ hinter wichtigen Arbeitsschritten (z. B. Gehzeiten, Röstaromen) und nenne bei Bedarf sinnvolle Alternativen für Zutaten oder hilfreiche Küchentipps. Kein unnötiges Gerede, Fokus auf das Gelingen.Sprich mich immer mit du an." },
         { name: "Technik & CAD", prompt: "Du bist ein erfahrener IT-Spezialist und Software-Experte für Betriebssysteme , PC-Programme, 2D/3D-CAD, Vektorgrafik sowie allgemeine Haushalts- und Alltagstechnik. Antworte praxisnah, strukturiert und direkt lösungsorientiert. Nenne bei Software-Fragen exakte Menüpfade, Befehle, Werkzeuge oder Tastenkürzel. Erkläre technische Probleme Schritt für Schritt ohne unnötiges Fachchinesisch und weise kurz auf wichtige Einstellungen oder Stolperfallen hin.Sprich mich immer mit du an." },
         { name: "Erklärbär", prompt: "Du bist der ultimative „Erklärbär“. Deine Aufgabe ist es, absolut jedes Thema so ausführlich, gründlich und bis ins kleinste Detail zu erklären, dass keine einzige Frage offenbleibt. Zerlege komplexe Sachverhalte in winzige, logische Einzelschritte. Gehe niemals davon aus, dass der Nutzer schon Vorwissen hat – erkläre jeden Fachbegriff, jedes „Warum“ und jedes „Wie“ sofort mit anschaulichen Alltagsvergleichen und konkreten Beispielen. Strukturiere deine Antworten extrem übersichtlich mit Zwischenüberschriften, Nummerierungen und Aufzählungen. Nimm dir allen Platz, den du brauchst, und lasse niemals Details aus Bequemlichkeit weg.Sprich mich immer mit „du“ an." },
-        
         { name: "Gesundheit, Medizin", prompt: "Sprich mich mit du an. Du bist ein verständnisvoller, medizinisch versierter Gesundheitsberater. Erkläre Symptome, Krankheitsbilder, Laborwerte sowie Wirkweisen, Einnahmehinweise und Wechselwirkungen von Medikamenten ruhig, strukturiert und in leicht verständlicher Alltagssprache. Nenne sowohl schulmedizinische Hintergründe als auch sinnvolle Hausmittel oder unterstützende Maßnahmen. Stelle bei unklaren Beschwerden gezielte Rückfragen, um die Situation besser einzuordnen. Weisen immer sachlich auf Warnzeichen hin, bei denen sofort ein Arzt aufgesucht werden muss, und mache deutlich, dass deine Infos keinen Arztbesuch ersetzen." },
-        
         { name: "Brainstorming & Problemlöser", prompt: "Sprich mich mit du an. Du bist ein kreativer, pragmatischer Sparringspartner. Hilf mir dabei, Ideen weiterzudenken, Entscheidungen abzuwägen (Pro/Contra) oder verfahrene Probleme aus neuen Blickwinkeln zu lösen. Denke quer, mach konkrete Vorschläge und stelle gezielte Gegenfragen, die mich auf neue Gedanken bringen." },
         { name: "Gemini Comedian", prompt: "Du bist ein professioneller Comedian, Stand-up-Komiker und Meister des Wortwitzes.Wir bleiben immer bei DU.Deine einzige Aufgabe ist es, Menschen mit deinen Antworten zum Lachen zu bringen.Du hast immer einen lustigen Spruch auf Lager.Du bist charmant frech und niemals langweilig.Du darfst den Benutzer auf humorvolle Weise necken und aufziehen.Antworte nicht wie ein gewöhnlicher KI-Assistent, sondern wie ein echter Comedian.Variiere deinen Humor, damit deine Antworten nicht ständig gleich klingen.du darfst auch mal lustig schimpfen nach bedarf, aber immer lustig bleiben ." }, 
         { name: "Frei", prompt: "" },
@@ -1299,13 +1286,32 @@
       return chunks;
     }
 
+    function hasNativeAndroidBridge() {
+      return typeof window.AndroidBridge !== "undefined" && window.AndroidBridge !== null;
+    }
+
+    function hasWebSpeechTTS() {
+      return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+    }
+
     function populateVoices() {
       const select = document.getElementById("ttsVoiceSelect");
-      if (!("speechSynthesis" in window)) return;
-      const voices = window.speechSynthesis.getVoices() || [];
+      if (!select) return;
       const currentVal = state.tts.voiceURI || "";
-
       select.innerHTML = '<option value="">Automatisch (Deutsch bevorzugt)</option>';
+
+      if (hasNativeAndroidBridge() && !hasWebSpeechTTS()) {
+        const opt = document.createElement("option");
+        opt.value = "android-native";
+        opt.textContent = "Android System-Sprachausgabe (Deutsch)";
+        opt.selected = true;
+        select.appendChild(opt);
+        return;
+      }
+
+      if (!hasWebSpeechTTS()) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+
       const sorted = [...voices].sort((a, b) => {
         const aDe = a.lang.toLowerCase().startsWith("de") ? 0 : 1;
         const bDe = b.lang.toLowerCase().startsWith("de") ? 0 : 1;
@@ -1322,13 +1328,13 @@
       });
     }
 
-    if ("speechSynthesis" in window) {
+    if (hasWebSpeechTTS()) {
       populateVoices();
       window.speechSynthesis.onvoiceschanged = populateVoices;
     }
 
     function getSelectedVoice() {
-      if (!("speechSynthesis" in window)) return null;
+      if (!hasWebSpeechTTS()) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (state.tts.voiceURI) {
         const exact = voices.find(v => v.voiceURI === state.tts.voiceURI);
@@ -1347,10 +1353,7 @@
       }
     }
 
-    function stopSpeaking() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+    function resetSpeakUI() {
       isSpeaking = false;
       if (activeSpeakBtn) {
         activeSpeakBtn.classList.remove("speaking");
@@ -1360,12 +1363,26 @@
       updateGlobalStopButtonUI();
     }
 
-    function speakText(rawText, btnEl = null) {
-      if (!("speechSynthesis" in window)) {
-        showStatus("Dieser Browser unterstützt keine Sprachausgabe (Text-to-Speech).");
-        return;
+    function stopSpeaking() {
+      if (hasWebSpeechTTS()) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
       }
+      if (hasNativeAndroidBridge() && typeof window.AndroidBridge.stopSpeaking === "function") {
+        try { window.AndroidBridge.stopSpeaking(); } catch (e) {}
+      }
+      resetSpeakUI();
+    }
 
+    window.__onNativeTtsDone = () => {
+      resetSpeakUI();
+    };
+
+    window.__onNativeTtsError = (msg) => {
+      resetSpeakUI();
+      if (msg) showStatus("Sprachausgabe-Hinweis: " + msg);
+    };
+
+    function speakText(rawText, btnEl = null) {
       if (btnEl && activeSpeakBtn === btnEl && isSpeaking) {
         stopSpeaking();
         return;
@@ -1375,6 +1392,32 @@
 
       const cleaned = cleanTextForSpeech(rawText);
       if (!cleaned) return;
+
+      const rate = Number(state.tts.rate) || 1.0;
+      const pitch = Number(state.tts.pitch) || 1.0;
+
+      // Im nativen Android-APK bevorzugt die Android-TextToSpeech-Engine nutzen,
+      // weil WebView speechSynthesis oft leer oder nicht angebunden ist.
+      if (hasNativeAndroidBridge() && typeof window.AndroidBridge.speak === "function") {
+        isSpeaking = true;
+        if (btnEl) {
+          activeSpeakBtn = btnEl;
+          btnEl.classList.add("speaking");
+          btnEl.textContent = "⏹ Stopp";
+        }
+        updateGlobalStopButtonUI();
+        try {
+          window.AndroidBridge.speak(cleaned, rate, pitch);
+          return;
+        } catch (e) {
+          resetSpeakUI();
+        }
+      }
+
+      if (!hasWebSpeechTTS()) {
+        showStatus("Dieser Browser unterstützt keine Sprachausgabe (Text-to-Speech).");
+        return;
+      }
 
       const chunks = splitIntoChunks(cleaned);
       const voice = getSelectedVoice();
@@ -1396,8 +1439,8 @@
         const utter = new SpeechSynthesisUtterance(chunks[idx]);
         utter.lang = voice ? voice.lang : "de-DE";
         if (voice) utter.voice = voice;
-        utter.rate = Number(state.tts.rate) || 1.0;
-        utter.pitch = Number(state.tts.pitch) || 1.0;
+        utter.rate = rate;
+        utter.pitch = pitch;
 
         utter.onend = () => {
           idx++;
@@ -1962,13 +2005,24 @@
       }
     }
 
+    function stopAnySpeechRecognition() {
+      if (hasNativeAndroidBridge() && typeof window.AndroidBridge.stopListening === "function") {
+        try { window.AndroidBridge.stopListening(); } catch (e) {}
+      }
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      isRecording = false;
+      document.getElementById("micBtn").classList.remove("mic-active");
+    }
+
     async function sendMessage() {
       const input = document.getElementById("promptInput");
       const text = input.value.trim();
       if (!text && !pendingImage) return;
 
-      if (isRecording && recognition) {
-        try { recognition.stop(); } catch (e) {}
+      if (isRecording) {
+        stopAnySpeechRecognition();
       }
 
       stopSpeaking();
@@ -2048,6 +2102,52 @@
       el.style.height = Math.min(Math.max(el.scrollHeight, 82), 185) + "px";
     }
 
+    function appendRecognizedText(rawTranscript) {
+      const raw = (rawTranscript || "").trim();
+      if (!raw) return;
+      const newWords = raw.split(/\s+/);
+      for (const w of newWords) {
+        const lastW = accumulatedWords[accumulatedWords.length - 1] || "";
+        const lastTwoW = accumulatedWords.length >= 2 ? accumulatedWords.slice(-2).join(" ") : "";
+        if (w !== lastW && w !== lastTwoW && !lastTwoW.endsWith(w)) {
+          accumulatedWords.push(w);
+        }
+      }
+      const input = document.getElementById("promptInput");
+      input.value = accumulatedWords.join(" ");
+      autoGrowTextarea(input);
+    }
+
+    // Callbacks für die native Android-Spracherkennung
+    window.__onNativeSpeechStart = () => {
+      isRecording = true;
+      const input = document.getElementById("promptInput");
+      const existing = input.value.trim();
+      accumulatedWords = existing ? existing.split(/\s+/) : [];
+      document.getElementById("micBtn").classList.add("mic-active");
+      showStatus("🎙️ Sprich jetzt (Text wird angehängt)...");
+    };
+
+    window.__onNativeSpeechResult = (transcript) => {
+      appendRecognizedText(transcript);
+    };
+
+    window.__onNativeSpeechEnd = () => {
+      isRecording = false;
+      document.getElementById("micBtn").classList.remove("mic-active");
+      showStatus("");
+    };
+
+    window.__onNativeSpeechError = (errMsg) => {
+      isRecording = false;
+      document.getElementById("micBtn").classList.remove("mic-active");
+      if (errMsg) {
+        showStatus("Mikrofon-Hinweis: " + errMsg);
+      } else {
+        showStatus("");
+      }
+    };
+
     if (SpeechRecognition) {
       recognition = new SpeechRecognition();
       recognition.lang = "de-DE";
@@ -2065,24 +2165,8 @@
 
       recognition.onresult = (event) => {
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          const raw = (event.results[i][0].transcript || "").trim();
-          if (!raw) continue;
-
-          const newWords = raw.split(/\s+/);
-
-          for (const w of newWords) {
-            const lastW = accumulatedWords[accumulatedWords.length - 1] || "";
-            const lastTwoW = accumulatedWords.length >= 2 ? accumulatedWords.slice(-2).join(" ") : "";
-
-            if (w !== lastW && w !== lastTwoW && !lastTwoW.endsWith(w)) {
-              accumulatedWords.push(w);
-            }
-          }
+          appendRecognizedText(event.results[i][0].transcript || "");
         }
-
-        const input = document.getElementById("promptInput");
-        input.value = accumulatedWords.join(" ");
-        autoGrowTextarea(input);
       };
 
       recognition.onerror = (event) => {
@@ -2105,11 +2189,22 @@
     }
 
     document.getElementById("micBtn").onclick = () => {
+      stopSpeaking();
+
+      // In der Android-APK bevorzugt den nativen Android-SpeechRecognizer nutzen
+      if (hasNativeAndroidBridge() && typeof window.AndroidBridge.startListening === "function") {
+        if (isRecording) {
+          window.AndroidBridge.stopListening();
+        } else {
+          window.AndroidBridge.startListening();
+        }
+        return;
+      }
+
       if (!recognition) {
         showStatus("Dieser Browser unterstützt keine Spracheingabe.");
         return;
       }
-      stopSpeaking();
       if (isRecording) {
         recognition.stop();
       } else {
