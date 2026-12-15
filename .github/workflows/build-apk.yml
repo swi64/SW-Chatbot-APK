@@ -106,7 +106,7 @@ jobs:
           main_file = main_files[0]
           old_java = main_file.read_text(encoding="utf-8")
           pkg_match = re.search(r"^\s*package\s+([a-zA-Z0-9_.]+)\s*;", old_java, re.M)
-          pkg_name = pkg_match.group(1) if pkg_match else "com.swchatbot.app"
+          pkg_name = pkg_match.group(1) if pkg_match else "de.swi64.swchatbot"
 
           java_code = f"""package {pkg_name};
 
@@ -126,6 +126,7 @@ jobs:
           import androidx.annotation.NonNull;
           import androidx.core.app.ActivityCompat;
           import androidx.core.content.ContextCompat;
+          import com.getcapacitor.Bridge;
           import com.getcapacitor.BridgeActivity;
           import java.util.ArrayList;
           import java.util.Locale;
@@ -166,8 +167,19 @@ jobs:
                       }}
                   }});
 
-                  if (this.bridge != null && this.bridge.getWebView() != null) {{
-                      WebView webView = this.bridge.getWebView();
+                  attachBridgeHooks();
+              }}
+
+              @Override
+              public void onStart() {{
+                  super.onStart();
+                  attachBridgeHooks();
+              }}
+
+              private void attachBridgeHooks() {{
+                  Bridge capBridge = getBridge();
+                  if (capBridge != null && capBridge.getWebView() != null) {{
+                      WebView webView = capBridge.getWebView();
                       webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
                       webView.setWebChromeClient(new WebChromeClient() {{
                           @Override
@@ -180,8 +192,9 @@ jobs:
 
               private void evalJs(final String js) {{
                   runOnUiThread(() -> {{
-                      if (bridge != null && bridge.getWebView() != null) {{
-                          bridge.getWebView().evaluateJavascript(js, null);
+                      Bridge capBridge = getBridge();
+                      if (capBridge != null && capBridge.getWebView() != null) {{
+                          capBridge.getWebView().evaluateJavascript(js, null);
                       }}
                   }});
               }}
