@@ -23,6 +23,7 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
+          cache: "gradle"
 
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
@@ -216,6 +217,7 @@ jobs:
           import java.text.SimpleDateFormat;
           import java.util.ArrayList;
           import java.util.Date;
+          import java.util.List;
           import java.util.Locale;
 
           public class MainActivity extends BridgeActivity {{
@@ -249,11 +251,17 @@ jobs:
 
                               @Override
                               public void onDone(String utteranceId) {{
+                                  if (utteranceId != null && utteranceId.startsWith("sw_tts_part_")) {{
+                                      return;
+                                  }}
                                   evalJs("window.__onNativeTtsDone && window.__onNativeTtsDone();");
                               }}
 
                               @Override
                               public void onError(String utteranceId) {{
+                                  if (utteranceId != null && utteranceId.startsWith("sw_tts_part_")) {{
+                                      return;
+                                  }}
                                   evalJs("window.__onNativeTtsError && window.__onNativeTtsError('TTS-Wiedergabefehler');");
                               }}
                           }});
@@ -377,6 +385,38 @@ jobs:
                       filePathCallback = null;
                       cameraPhotoUri = null;
                   }}
+              }}
+
+              private List<String> splitForTts(String text, int maxLen) {{
+                  List<String> chunks = new ArrayList<>();
+                  if (text == null) return chunks;
+                  String cleaned = text.replace("\\r\\n", "\\n").trim();
+                  if (cleaned.isEmpty()) return chunks;
+
+                  int start = 0;
+                  int len = cleaned.length();
+                  while (start < len) {{
+                      int targetEnd = Math.min(start + maxLen, len);
+                      int cut = -1;
+                      if (targetEnd < len) {{
+                          for (int i = targetEnd; i > start + (maxLen / 2); i--) {{
+                              char c = cleaned.charAt(i - 1);
+                              if (c == '.' || c == '!' || c == '?' || c == '\\n') {{
+                                  cut = i;
+                                  break;
+                              }}
+                          }}
+                      }}
+                      if (cut == -1) {{
+                          cut = targetEnd;
+                      }}
+                      String part = cleaned.substring(start, cut).trim();
+                      if (!part.isEmpty()) {{
+                          chunks.add(part);
+                      }}
+                      start = cut;
+                  }}
+                  return chunks;
               }}
 
               private void evalJs(final String js) {{
@@ -560,11 +600,23 @@ jobs:
                               evalJs("window.__onNativeTtsError && window.__onNativeTtsError('Android Sprachausgabe noch nicht bereit.');");
                               return;
                           }}
+                          stopNativeRecognizerInternal();
+                          List<String> chunks = splitForTts(text, 500);
+                          if (chunks.isEmpty()) return;
+
                           tts.stop();
                           tts.setSpeechRate(rate > 0 ? rate : 1.0f);
                           tts.setPitch(pitch > 0 ? pitch : 1.0f);
-                          Bundle params = new Bundle();
-                          tts.speak(text, TextToSpeech.QUEUE_FLUSH, params, "sw_tts_" + System.currentTimeMillis());
+
+                          long stamp = System.currentTimeMillis();
+                          for (int i = 0; i < chunks.size(); i++) {{
+                              int queueMode = (i == 0) ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD;
+                              String uttId = (i == chunks.size() - 1)
+                                      ? "sw_tts_final_" + stamp + "_" + i
+                                      : "sw_tts_part_" + stamp + "_" + i;
+                              Bundle params = new Bundle();
+                              tts.speak(chunks.get(i), queueMode, params, uttId);
+                          }}
                       }});
                   }}
 
